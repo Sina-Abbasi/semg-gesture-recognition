@@ -185,7 +185,7 @@ def dashboard():
                 <div class="col-md-6">
                     <div class="card h-100 p-4">
                         <h4 class="fw-bold text-warning mb-3"><i class="fa-solid fa-robot me-2"></i>RAG Knowledge Assistant</h4>
-                        <p class="text-secondary small">Ask any question about the project documentation (BM25 + Llama 3):</p>
+                        <p class="text-secondary small">Ask any question about the project documentation (BM25 + GPT-OSS via Groq):</p>
                         
                         <div id="chatBox" class="chat-box mb-3">
                             <div class="msg-bot">Welcome! Ask me anything about sEMG signal processing, RMS/MAV feature extraction, or system architecture.</div>
@@ -381,7 +381,7 @@ def predict_from_raw_signal(request: RawSignalRequest):
 @app.post("/rag/ask", tags=["RAG Intelligent Assistant"])
 def ask_rag_documentation(request: RAGQueryRequest):
     """
-    Query the project documentation using RAG + Llama 3.
+    Query the project documentation using RAG (BM25 + LLM via Groq).
     """
     try:
         answer = rag_engine.ask(request.question)

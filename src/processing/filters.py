@@ -26,14 +26,14 @@ if __name__ == "__main__":
 
     channel_cols = [f"channel{i}" for i in range(1, 9)]
 
-    # Applying both filters 
+    # Applying both filters: bandpass (20-450 Hz), then notch (50 Hz powerline noise)
     for col in channel_cols:
-        step1= apply_bandpass(df[col].values)
-        clean_signal = apply_bandpass(step1)
+        step1 = apply_bandpass(df[col].values)
+        clean_signal = apply_notch(step1)
         df[f"filtered_{col}"] = clean_signal
 
     os.makedirs(PROCESSED_DIR, exist_ok=True)
     output_path = os.path.join( PROCESSED_DIR, "real_filtered_semg.csv")
     df.to_csv(output_path, index = False)
 
-    print("Signal successfully filtered and saved to : {output_path}!")
+    print(f"Signal successfully filtered and saved to : {output_path}!")
